@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TACT'HIIT — DESIGN TOKENS  ·  Direction artistique « Dark Performance »
+   Source unique de vérité de l'identité visuelle. Documentation : docs/DESIGN_SYSTEM.md
+   Chaque token ci-dessous est à la fois une variable CSS (:root) et une classe Tailwind
+   (ex. --color-surface → bg-surface, --radius-lg → rounded-lg, --text-title → text-title).
+   Modifier une valeur ici suffit à faire évoluer toute l'application.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* On repart de zéro : seules les couleurs de la charte existent. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000;
+
+  /* ── Couleurs (charte) ── */
+  --color-background: #101820;
+  --color-surface: #1c2932;
+  --color-surface-elevated: #263744;
+  --color-primary: #38c99a;
+  --color-primary-dark: #19382f;
+  --color-text: #f4f6f5;
+  --color-text-secondary: #aab8c6;
+  --color-border: #34434f;
+  --color-warning: #f2a65a;
+  --color-danger: #ef6461;
+
+  /* ── Dérivés fonctionnels (mêmes teintes, pas de nouvelle couleur) ── */
+  --color-on-primary: #0c1f19; /* texte sur fond menthe */
+  --color-text-tertiary: #71818f; /* métadonnées, désactivé (secondaire assombri) */
+  --color-primary-hover: #4fd6aa;
+  --color-scrim: rgb(8 12 16 / 0.72); /* voile des modales */
+
+  /* ── Typographie ── */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Échelle (taille / interlignage / graisse indicative) */
+  --text-display: 2.5rem; /* 40 — accroche d'accueil */
+  --text-display--line-height: 1.05;
+  --text-title: 1.75rem; /* 28 — titre d'écran */
+  --text-title--line-height: 1.15;
+  --text-heading: 1.125rem; /* 18 — titre de carte / modale */
+  --text-heading--line-height: 1.3;
+  --text-body: 0.9375rem; /* 15 — texte courant */
+  --text-body--line-height: 1.5;
+  --text-small: 0.8125rem; /* 13 — informations secondaires */
+  --text-small--line-height: 1.4;
+  --text-overline: 0.6875rem; /* 11 — étiquettes de section (majuscules) */
+  --text-overline--line-height: 1.2;
+  --text-overline--letter-spacing: 0.12em;
+  --text-metric: 2.75rem; /* 44 — chiffres clés (durée estimée) */
+  --text-metric--line-height: 1;
+
+  /* ── Rayons ── */
+  --radius-sm: 8px; /* petits éléments : badges, puces, vignettes */
+  --radius-md: 12px; /* boutons, champs */
+  --radius-lg: 16px; /* cartes */
+  --radius-xl: 20px; /* modales */
+
+  /* ── Ombres (limitées) ── */
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+  --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-primary: 0 10px 30px -12px rgb(56 201 154 / 0.55);
+
+  /* ── Mouvement : 150 à 220 ms ── */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-enter: enter 200ms var(--ease-out) both;
+  --animate-sheet: sheet 220ms var(--ease-out) both;
+  --animate-fade: fade 160ms ease-out both;
+  --animate-phase: phase 220ms var(--ease-out) both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sheet {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes phase {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-background);
+    color: var(--color-text);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  ::selection {
+    background: var(--color-primary-dark);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* évite le zoom automatique sur iOS */
+  }
+  * {
+    scrollbar-color: var(--color-border) transparent;
+  }
+}
+
+@layer components {
+  /* Étiquette de section : petites capitales espacées. */
+  .eyebrow {
+    font-size: var(--text-overline);
+    line-height: var(--text-overline--line-height);
+    letter-spacing: var(--text-overline--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+  /* Curseur : remplissage de la piste jusqu'à la valeur (--fill posé par <Slider>). */
+  .slider::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--color-primary) var(--fill), var(--color-surface-elevated) var(--fill));
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
