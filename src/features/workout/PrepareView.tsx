@@ -186,7 +186,7 @@ export function PrepareView() {
   );
 
   return (
-    <Page width="xl" className="pb-8 lg:pb-0">
+    <Page width="xl">
       <PageHeader
         back="/generer"
         title={

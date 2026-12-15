@@ -5,12 +5,16 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
 
-/** Conteneur d'écran : largeur adaptée au contenu (lecture, formulaire, grille). */
+/**
+ * Conteneur d'écran : largeur adaptée au contenu (lecture, formulaire, grille).
+ * Apparition en fondu SEUL : une animation de `transform` ferait de la page le repère des
+ * éléments `fixed` (barre d'actions), qui se retrouveraient au milieu du contenu.
+ */
 export function Page({ width = "md", className, children }: { width?: "sm" | "md" | "lg" | "xl"; className?: string; children: ReactNode }) {
   return (
     <div
       className={cn(
-        "mx-auto w-full animate-enter",
+        "mx-auto w-full animate-fade",
         width === "sm" && "max-w-xl",
         width === "md" && "max-w-2xl",
         width === "lg" && "max-w-5xl",
@@ -67,16 +71,22 @@ export function PageSkeleton() {
   );
 }
 
-/** Barre d'actions collée en bas sur mobile (au-dessus de la navigation), en ligne sur desktop. */
+/**
+ * Barre d'actions collée en bas sur mobile (au-dessus de la navigation), en ligne sur desktop.
+ * Une cale de même hauteur réserve la place en fin de page : le dernier élément reste visible.
+ */
 export function ActionBar({ children, withNav = true }: { children: ReactNode; withNav?: boolean }) {
   return (
-    <div
-      className={cn(
-        "fixed inset-x-0 z-30 border-t border-border/50 bg-background/95 px-4 py-3 backdrop-blur-xl lg:static lg:mt-8 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none",
-        withNav ? "bottom-[calc(4rem+env(safe-area-inset-bottom))]" : "bottom-0 pb-safe",
-      )}
-    >
-      <div className="mx-auto flex max-w-2xl gap-2 lg:max-w-none">{children}</div>
-    </div>
+    <>
+      <div aria-hidden className="h-24 lg:hidden" />
+      <div
+        className={cn(
+          "fixed inset-x-0 z-30 border-t border-border/50 bg-background/95 px-4 py-3 backdrop-blur-xl lg:static lg:mt-8 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none",
+          withNav ? "bottom-[calc(4rem+env(safe-area-inset-bottom))]" : "bottom-0 pb-safe",
+        )}
+      >
+        <div className="mx-auto flex max-w-2xl gap-2 lg:max-w-none">{children}</div>
+      </div>
+    </>
   );
 }

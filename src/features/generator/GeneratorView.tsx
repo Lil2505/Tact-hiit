@@ -110,7 +110,7 @@ export function GeneratorView() {
   );
 
   return (
-    <Page width="lg" className="pb-8 lg:pb-0">
+    <Page width="lg">
       <PageHeader title="Nouvelle séance" subtitle="Quelques choix, et ton circuit est prêt." back="/" />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-10">
